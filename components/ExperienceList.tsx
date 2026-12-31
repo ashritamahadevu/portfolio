@@ -2,61 +2,100 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import Placeholder from "./Placeholder";
 import { experience } from "@/lib/data";
+
+const pad = (n: number) => String(n).padStart(2, "0");
 
 export default function ExperienceList() {
   const [active, setActive] = useState(0);
-  const current = experience[active];
+  const total = experience.length;
+  const cur = experience[active];
+  const go = (i: number) => setActive((i + total) % total);
 
   return (
-    <div className="grid gap-12 md:grid-cols-[1.4fr_1fr]">
-      <ul className="border-t border-line" onMouseLeave={() => setActive(0)}>
-        {experience.map((e, i) => (
-          <li key={e.id} className="border-b border-line">
-            <button
-              type="button"
-              onMouseEnter={() => setActive(i)}
-              onFocus={() => setActive(i)}
-              onClick={() => setActive(i)}
-              className={`grid w-full grid-cols-[3rem_1fr_auto] items-baseline gap-4 py-6 text-left transition-opacity ${i === active ? "opacity-100" : "opacity-40"}`}
-            >
-              <span className="label">{e.id}</span>
-              <span>
-                <span className="block font-serif text-3xl md:text-4xl">{e.company}</span>
-                <span className="mt-1 block text-muted">{e.role}</span>
-              </span>
-              <span className="label">{e.period}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
+    <div>
+      <p className="label mb-10 text-muted">
+        (01) Experience · Internships &amp; roles · 2024 — 2026
+      </p>
 
-      <aside className="hidden md:block">
-        <div className="sticky top-28">
+      <div className="grid gap-12 md:grid-cols-[minmax(0,320px)_1fr] md:gap-16">
+        {/* Role index */}
+        <div>
+          <ul className="border-t border-line">
+            {experience.map((e, i) => (
+              <li key={e.id} className="border-b border-line">
+                <button
+                  type="button"
+                  onClick={() => go(i)}
+                  onMouseEnter={() => setActive(i)}
+                  className="group grid w-full grid-cols-[2rem_1fr_auto] items-baseline gap-3 py-4 text-left"
+                >
+                  <span className="label text-muted">{pad(i + 1)}</span>
+                  <span className={`text-4xl leading-none tracking-tight transition-colors md:text-5xl ${i === active ? "text-foreground" : "text-muted/60 group-hover:text-muted"}`}>
+                    {e.company}
+                  </span>
+                  <span className="label text-muted">{e.year}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8 max-w-[16rem] text-sm leading-snug text-muted">
+            Select a role to preview the work, the numbers, and the stack.
+          </p>
+        </div>
+
+        {/* Preview */}
+        <div className="min-h-[34rem]">
           <AnimatePresence mode="wait">
             <motion.div
-              key={current.id}
-              initial={{ opacity: 0, y: 12 }}
+              key={cur.id}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.25 }}
-              className="border border-line bg-white/40 p-4"
+              exit={{ opacity: 0, y: -16 }}
+              transition={{ duration: 0.3 }}
             >
-              <Placeholder label={`${current.company} logo / image`} className="mb-4 aspect-[4/3] w-full" />
-              <p className="label mb-2 text-muted">{current.location} · {current.period}</p>
-              <ul className="mb-4 list-disc space-y-2 pl-4 text-sm leading-snug">
-                {current.bullets.map((b) => (<li key={b}>{b}</li>))}
-              </ul>
-              <ul className="flex flex-wrap gap-2">
-                {current.tags.map((t) => (
-                  <li key={t} className="label rounded-full border border-line px-3 py-1">{t}</li>
-                ))}
-              </ul>
+              <div className="-rotate-[1.2deg] bg-[#dcd9d0] p-8 md:p-10">
+                <div className="flex items-start justify-between">
+                  {/* Logo placeholder — swap for the real mark in /public */}
+                  <span className="text-4xl font-bold tracking-tight md:text-5xl">{cur.company}</span>
+                  <span className="label text-muted">({pad(active + 1)}) {cur.company}</span>
+                </div>
+                <p className="mt-10 font-serif text-[clamp(4rem,10vw,8.5rem)] italic leading-none tracking-tight">
+                  {cur.stat}
+                </p>
+                <p className="label mt-6 text-[0.625rem] text-muted">{cur.statLabel}</p>
+                <div className="mt-10 grid gap-6 md:grid-cols-3">
+                  {cur.highlights.map((h) => (
+                    <p key={h} className="border-t border-foreground/20 pt-3 text-xs leading-snug">
+                      {h}
+                    </p>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-10 grid gap-6 md:grid-cols-[1fr_1.2fr_auto]">
+                <div>
+                  <p className="text-2xl">{cur.company}</p>
+                  <p className="label mt-1 text-[0.625rem] text-muted">{cur.role}</p>
+                </div>
+                <p className="text-xs leading-snug">{cur.summary}</p>
+                <div className="label text-[0.625rem] leading-relaxed">
+                  <p className="text-muted">Stack</p>
+                  <p>{cur.stack.join(" · ")}</p>
+                  <p className="mt-2 text-muted">When</p>
+                  <p>{cur.period} · {cur.location}</p>
+                </div>
+              </div>
             </motion.div>
           </AnimatePresence>
         </div>
-      </aside>
+      </div>
+
+      <div className="mt-16 grid grid-cols-3 items-center">
+        <button type="button" onClick={() => go(active - 1)} className="label justify-self-start transition-opacity hover:opacity-60">(Prev)</button>
+        <span className="label justify-self-center">{pad(active + 1)} / {pad(total)}</span>
+        <button type="button" onClick={() => go(active + 1)} className="label justify-self-end transition-opacity hover:opacity-60">(Next)</button>
+      </div>
     </div>
   );
 }

@@ -97,7 +97,17 @@ export default function Filmstrip() {
                 className="shrink-0 select-none"
               >
                 <button type="button" onClick={() => go(i)} aria-label={`Show ${proj.title}`} className="block h-full w-full">
-                  <Placeholder label={proj.title} className="pointer-events-none h-full w-full" />
+                  {"image" in proj && proj.image === "drawbridge" ? (
+                    <div className="pointer-events-none relative flex h-full w-full flex-col justify-center gap-[8%] overflow-hidden bg-[#e4ece6]">
+                      {/* Pixel-art scenes from drawbrdge.com */}
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src="/drawbridge/hills540.png" alt="DrawBridge: castle on hills" draggable={false} className="h-[38%] w-full object-cover object-right [image-rendering:pixelated]" />
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src="/drawbridge/bridge540.png" alt="DrawBridge: bridge over a river" draggable={false} className="h-[38%] w-full object-cover [image-rendering:pixelated]" />
+                    </div>
+                  ) : (
+                    <Placeholder label={proj.title} className="pointer-events-none h-full w-full" />
+                  )}
                 </button>
               </motion.li>
             );

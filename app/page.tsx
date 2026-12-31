@@ -34,10 +34,6 @@ export default function Home() {
 
       {/* EXPERIENCE */}
       <section id="experience" className="min-h-screen border-t border-line px-6 pb-24 pt-32 md:px-10">
-        <p className="label mb-4 text-muted">(02) Experience</p>
-        <h2 className="mb-16 font-serif text-[clamp(3rem,7vw,6rem)] leading-none">
-          Where I&apos;ve <em>worked</em>
-        </h2>
         <ExperienceList />
       </section>
 

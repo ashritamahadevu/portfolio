@@ -36,7 +36,15 @@ export const techStack = [
 
 export const experience = [
   {
-    id: "01", company: "YETI", role: "Software Engineering Intern", period: "Jun – Aug 2026", location: "Austin, TX",
+    id: "01", company: "YETI", role: "Software Engineering Intern", period: "Jun – Aug 2026", year: "2026", location: "Austin, TX",
+    stat: "−98.89%", statLabel: "Google Analytics query processing cost",
+    highlights: [
+      "SQL matching logic reconciling 800+ product records across Salesforce Commerce Cloud and Salsify.",
+      "Partitioned tables, MERGE statements, and flattened tables in the Analytics queries.",
+      "Validated BigQuery transforms by triggering and monitoring Apache Airflow DAGs.",
+    ],
+    summary: "Cleaned up product data across two commerce platforms, cut the cost of Google Analytics queries, and checked BigQuery pipelines in Airflow.",
+    stack: ["SQL", "BigQuery", "Airflow", "GCP"],
     bullets: [
       "Resolved data inconsistencies across 800+ product records with SQL-based matching logic reconciling product names between Salesforce Commerce Cloud and Salsify (PXM Platform).",
       "Refactored Google Analytics SQL queries using partitioned tables, MERGE statements, and flattened tables, cutting data processing costs by 98.89%.",
@@ -45,7 +53,15 @@ export const experience = [
     tags: ["SQL", "BigQuery", "Apache Airflow"],
   },
   {
-    id: "02", company: "H-E-B", role: "Software Engineering Intern", period: "Jun – Aug 2025", location: "Austin, TX",
+    id: "02", company: "H-E-B", role: "Software Engineering Intern", period: "Jun – Aug 2025", year: "2025", location: "Austin, TX",
+    stat: "3h → 15m", statLabel: "Deployment time after CI/CD automation",
+    highlights: [
+      "Python FastAPI service transforming warehouse supplier data from TIBCO BW5 to BWCE.",
+      "Containerized with Docker; automated build, test, and deploy with CI/CD pipelines.",
+      "Enabled migration of 75% of warehouse supplier data workflows to BWCE.",
+    ],
+    summary: "Built the service that moves warehouse supplier data to a container-based TIBCO runtime, and automated its deployment.",
+    stack: ["Python", "FastAPI", "Docker", "CI/CD"],
     bullets: [
       "Developed a Python FastAPI web service to transform warehouse supplier data from TIBCO BW5 to TIBCO BW Container Edition (BWCE).",
       "Containerized services with Docker and automated build, test, and deploy with CI/CD, cutting deployment time from 3 hours to 15 minutes.",
@@ -54,7 +70,15 @@ export const experience = [
     tags: ["Python", "FastAPI", "Docker", "CI/CD"],
   },
   {
-    id: "03", company: "iCode", role: "Coding Instructor", period: "May – Nov 2024", location: "Leander, TX",
+    id: "03", company: "iCode", role: "Coding Instructor", period: "May – Nov 2024", year: "2024", location: "Leander, TX",
+    stat: "10+", statLabel: "Students mentored in full-stack web development",
+    highlights: [
+      "Guided students to build and locally deploy websites with HTML, CSS, and JavaScript.",
+      "Led a summer programming camp teaching Lua through Roblox game development.",
+      "Introduced core game design concepts to beginners.",
+    ],
+    summary: "Taught web development fundamentals and ran a summer camp on Lua and game design.",
+    stack: ["HTML", "CSS", "JavaScript", "Lua"],
     bullets: [
       "Mentored 10+ students in full-stack web development fundamentals, guiding them to build and locally deploy websites with HTML, CSS, and JavaScript.",
       "Led a summer programming camp teaching Lua through Roblox game development and core game design concepts.",
@@ -82,7 +106,7 @@ export const projects = [
     tags: ["Rust", "Anchor", "React Native", "PostgreSQL"],
   },
   {
-    id: "03", title: "DrawBridge", org: "Texas Convergent — Best Tech Award", year: "Apr 2025", category: "VS Code Extension",
+    id: "03", image: "drawbridge", title: "DrawBridge", org: "Texas Convergent — Best Tech Award", year: "Apr 2025", category: "VS Code Extension",
     bullets: [
       "Built a VS Code extension and full quiz UI that generates adaptive, LLM-based questions about AI-written code.",
       "Developed a project file map to decide which files need verification, with SQLite storage.",
