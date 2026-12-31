@@ -15,7 +15,7 @@ export default function ExperienceList() {
   return (
     <div>
       <p className="label mb-10 text-muted">
-        (01) Experience · Internships &amp; roles · 2024 — 2026
+        (02) Experience · 2024 — 2026
       </p>
 
       <div className="grid gap-12 md:grid-cols-[minmax(0,320px)_1fr] md:gap-16">
@@ -31,17 +31,15 @@ export default function ExperienceList() {
                   className="group grid w-full grid-cols-[2rem_1fr_auto] items-baseline gap-3 py-4 text-left"
                 >
                   <span className="label text-muted">{pad(i + 1)}</span>
-                  <span className={`text-4xl leading-none tracking-tight transition-colors md:text-5xl ${i === active ? "text-foreground" : "text-muted/60 group-hover:text-muted"}`}>
-                    {e.company}
+                  <span className={`transition-colors ${i === active ? "text-foreground" : "text-muted/60 group-hover:text-muted"}`}>
+                    <span className="block text-4xl leading-none tracking-tight md:text-5xl">{e.company}</span>
+                    <span className="label mt-2 block text-[0.625rem]">{e.role}</span>
                   </span>
                   <span className="label text-muted">{e.year}</span>
                 </button>
               </li>
             ))}
           </ul>
-          <p className="mt-8 max-w-[16rem] text-sm leading-snug text-muted">
-            Select a role to preview the work, the numbers, and the stack.
-          </p>
         </div>
 
         {/* Preview */}
@@ -78,7 +76,7 @@ export default function ExperienceList() {
                   <p className="text-2xl">{cur.company}</p>
                   <p className="label mt-1 text-[0.625rem] text-muted">{cur.role}</p>
                 </div>
-                <p className="text-xs leading-snug">{cur.summary}</p>
+                <p className="text-sm leading-snug">{cur.summary}</p>
                 <div className="label text-[0.625rem] leading-relaxed">
                   <p className="text-muted">Stack</p>
                   <p>{cur.stack.join(" · ")}</p>

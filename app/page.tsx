@@ -3,8 +3,9 @@ import Reveal from "@/components/Reveal";
 import ContactIcons from "@/components/ContactIcons";
 import ExperienceList from "@/components/ExperienceList";
 import Filmstrip from "@/components/Filmstrip";
+import Heading from "@/components/Heading";
 import TechStack from "@/components/TechStack";
-import ResearchArchive from "@/components/ResearchArchive";
+import ResearchSection from "@/components/ResearchSection";
 import { profile } from "@/lib/data";
 
 export default function Home() {
@@ -34,6 +35,7 @@ export default function Home() {
 
       {/* EXPERIENCE */}
       <section id="experience" className="min-h-screen border-t border-line px-6 pb-24 pt-32 md:px-10">
+        <Heading className="mb-14">Paid to tinker</Heading>
         <ExperienceList />
       </section>
 
@@ -41,22 +43,14 @@ export default function Home() {
       <section id="projects" className="min-h-screen border-t border-line pt-32">
         <div className="px-6 md:px-10">
           <p className="label mb-4 text-muted">(03) Projects</p>
-          <h2 className="font-serif text-[clamp(3rem,7vw,6rem)] leading-none">
-            Selected <em>work</em>
-          </h2>
+          <Heading>Stuff I made</Heading>
         </div>
         <Filmstrip />
         <TechStack />
       </section>
 
       {/* RESEARCH */}
-      <section id="research" className="min-h-screen bg-[#0b0b0a] px-6 pb-24 pt-32 text-[#e9e6dc] md:px-10">
-        <p className="label mb-4 text-white/40">(04) Archive / Research</p>
-        <h2 className="mb-16 font-serif text-[clamp(3rem,7vw,6rem)] leading-none">
-          The <em>archive</em>
-        </h2>
-        <ResearchArchive />
-      </section>
+      <ResearchSection />
     </main>
   );
 }

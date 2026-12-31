@@ -1,26 +1,27 @@
+import Heading from "./Heading";
 import { techStack } from "@/lib/data";
 
+// A typographic ledger: one row per group, items set as running text.
 export default function TechStack() {
   return (
     <section className="px-6 py-24 md:px-10">
       <p className="label mb-4 text-muted">Tech stack</p>
-      <h2 className="mb-14 font-serif text-[clamp(2.5rem,6vw,5rem)] leading-none">
-        Tools I <em>build</em> with
-      </h2>
-      <div className="grid gap-x-12 gap-y-12 md:grid-cols-2">
+      <Heading className="mb-14">Tools I reach for</Heading>
+      <dl className="border-t border-foreground">
         {techStack.map((g) => (
-          <div key={g.group} className="border-t border-line pt-4">
-            <h3 className="label mb-4">{g.group}</h3>
-            <ul className="flex flex-wrap gap-2">
-              {g.items.map((t) => (
-                <li key={t} className="rounded-full border border-line px-3 py-1.5 text-sm transition-colors hover:bg-foreground hover:text-background">
-                  {t}
-                </li>
+          <div key={g.group} className="grid gap-3 border-b border-line py-6 md:grid-cols-[14rem_1fr] md:gap-10">
+            <dt className="label pt-1">{g.group}</dt>
+            <dd className="text-xl leading-snug tracking-tight md:text-2xl">
+              {g.items.map((t, i) => (
+                <span key={t}>
+                  <span className="text-foreground/70 transition-colors hover:text-foreground">{t}</span>
+                  {i < g.items.length - 1 && <span className="mx-2 text-muted/50">/</span>}
+                </span>
               ))}
-            </ul>
+            </dd>
           </div>
         ))}
-      </div>
+      </dl>
     </section>
   );
 }
