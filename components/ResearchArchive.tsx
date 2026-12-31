@@ -36,7 +36,10 @@ export default function ResearchArchive() {
                   <div className="grid gap-4 pb-8 md:grid-cols-[6rem_1fr]">
                     <span />
                     <div>
-                      <p className="mb-4 max-w-xl font-sans text-base leading-snug text-white/70">{r.abstract}</p>
+                      <p className="label mb-4 text-white/50">{r.lab}</p>
+                      <ul className="mb-5 max-w-2xl list-disc space-y-2 pl-4 font-sans text-base leading-snug text-white/70">
+                        {r.bullets.map((b) => (<li key={b}>{b}</li>))}
+                      </ul>
                       <p className="label mb-3 text-white/40">Status: {r.status}</p>
                       <ul className="flex flex-wrap gap-2">
                         {r.tags.map((t) => (

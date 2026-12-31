@@ -45,7 +45,9 @@ export default function ExperienceList() {
             >
               <Placeholder label={`${current.company} logo / image`} className="mb-4 aspect-[4/3] w-full" />
               <p className="label mb-2 text-muted">{current.location} · {current.period}</p>
-              <p className="mb-4 leading-snug">{current.blurb}</p>
+              <ul className="mb-4 list-disc space-y-2 pl-4 text-sm leading-snug">
+                {current.bullets.map((b) => (<li key={b}>{b}</li>))}
+              </ul>
               <ul className="flex flex-wrap gap-2">
                 {current.tags.map((t) => (
                   <li key={t} className="label rounded-full border border-line px-3 py-1">{t}</li>
